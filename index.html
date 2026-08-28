@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minton Technologies — Technology. Intelligence. Growth.</title>
+<meta name="description" content="Minton Technologies delivers custom software, AI & automation, web & app development, cloud & enterprise solutions, data & analytics, and career training programs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A1B33;
+    --ink-2:#0F2A4D;
+    --ink-3:#1B3F73;
+    --paper:#F0F5FB;
+    --paper-2:#FFFFFF;
+    --mint:#2E9BF0;
+    --mint-deep:#0B5FA8;
+    --gold:#D9A548;
+    --text:#0A1B33;
+    --text-light:#EAF1FA;
+    --muted:#4C5A73;
+    --muted-light:#9FB4D8;
+    --line:#D9E3F0;
+    --radius:14px;
+    --wrap:1180px;
+    --shadow:0 20px 45px -25px rgba(11,30,26,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--text);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    margin:0;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px;}
+  section{padding:112px 0;}
+  @media(max-width:720px){section{padding:76px 0;}}
+
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+    outline:2px solid var(--mint);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:15px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--mint);color:var(--ink);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(47,212,138,0.55);}
+  .btn-ghost{border-color:rgba(234,243,238,0.35);color:var(--text-light);}
+  .btn-ghost:hover{border-color:var(--mint);color:var(--mint);}
+  .btn-dark{background:var(--ink);color:var(--text-light);}
+  .btn-dark:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(242,246,241,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;max-width:var(--wrap);margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;}
+  .brand .mark{
+    width:34px;height:34px;border-radius:9px;
+    background:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--mint);font-weight:700;font-size:16px;
+  }
+  .nav-links{display:flex;gap:34px;align-items:center;}
+  .nav-links a{font-size:14.5px;font-weight:500;color:var(--muted);transition:color .2s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .nav-toggle span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.25s;}
+  @media(max-width:900px){
+    .nav-links{
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--paper-2);
+      flex-direction:column;gap:0;
+      border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;
+      transition:max-height .3s ease;
+    }
+    .nav-links.open{max-height:340px;}
+    .nav-links a{padding:16px 28px;width:100%;border-top:1px solid var(--line);}
+    .nav-toggle{display:block;}
+    .nav-cta .btn-primary{padding:10px 18px;font-size:13.5px;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:radial-gradient(120% 140% at 15% -10%, #142E52 0%, var(--ink) 55%);
+    color:var(--text-light);
+    padding:96px 0 60px;
+    overflow:hidden;
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:50px;align-items:center;}
+  @media(max-width:980px){.hero .wrap{grid-template-columns:1fr;}}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;color:var(--mint);
+    padding:7px 14px;border:1px solid rgba(47,212,138,0.35);
+    border-radius:999px;margin-bottom:26px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);}
+  .hero h1{font-size:clamp(38px,5vw,60px);font-weight:700;}
+  .hero h1 em{color:var(--mint);font-style:normal;}
+  .hero-sub{margin-top:22px;font-size:17.5px;line-height:1.65;color:var(--muted-light);max-width:520px;}
+  .hero-actions{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap;}
+  .service-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px;}
+  .service-pills span{
+    font-size:12.5px;color:var(--muted-light);
+    border:1px solid rgba(234,243,238,0.18);
+    padding:8px 14px;border-radius:999px;
+  }
+  .hero-visual{display:flex;justify-content:center;}
+  .hero-visual svg{width:100%;max-width:480px;height:auto;}
+  .node-label{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--text-light);letter-spacing:.04em;}
+  .trace{stroke:var(--mint);stroke-width:1.6;fill:none;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s ease forwards;}
+  .trace:nth-of-type(2){animation-delay:.12s;}
+  .trace:nth-of-type(3){animation-delay:.24s;}
+  .trace:nth-of-type(4){animation-delay:.36s;}
+  .trace:nth-of-type(5){animation-delay:.48s;}
+  .trace:nth-of-type(6){animation-delay:.6s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .pulse{animation:pulse 2.8s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.55;}50%{opacity:1;}}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .trace{animation:none;stroke-dashoffset:0;}
+    .pulse{animation:none;}
+    *{transition:none !important;}
+  }
+
+  /* ---------- Section headers ---------- */
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head .eyebrow-dark{
+    font-size:12px;color:var(--mint-deep);font-weight:600;
+    margin-bottom:14px;display:block;
+  }
+  .section-head h2{font-size:clamp(28px,3.4vw,40px);}
+  .section-head p{margin-top:16px;color:var(--muted);font-size:16.5px;line-height:1.6;}
+  .light-on-dark .section-head p{color:var(--muted-light);}
+
+  /* trace divider */
+  .trace-divider{display:flex;align-items:center;gap:10px;margin:0 0 8px;}
+  .trace-divider::before,.trace-divider::after{content:"";flex:1;height:1px;background:var(--line);}
+  .trace-divider span{width:6px;height:6px;border-radius:50%;background:var(--mint);flex-shrink:0;}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr;}}
+  .pillars{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:520px){.pillars{grid-template-columns:1fr;}}
+  .pillar{
+    background:var(--paper-2);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px;
+  }
+  .pillar h4{font-size:16px;margin-bottom:8px;}
+  .pillar p{font-size:14.5px;color:var(--muted);line-height:1.55;}
+  .values-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;}
+  .value-chip{
+    display:flex;align-items:center;gap:10px;
+    font-size:14px;font-weight:600;
+    padding:12px 18px;border-radius:999px;
+    background:var(--ink);color:var(--text-light);
+  }
+  .value-chip .n{color:var(--mint);font-family:'JetBrains Mono',monospace;font-size:12px;}
+
+  /* ---------- Services ---------- */
+  .services{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;}
+  @media(max-width:940px){.service-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:620px){.service-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--paper-2);padding:34px 30px;
+    display:flex;flex-direction:column;gap:16px;
+    transition:background .25s ease;
+  }
+  .service-card:hover{background:#F5F9FF;}
+  .service-num{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mint-deep);
+  }
+  .service-icon{
+    width:44px;height:44px;border-radius:12px;
+    background:var(--ink);display:flex;align-items:center;justify-content:center;
+  }
+  .service-card h3{font-size:20px;}
+  .service-tag{font-size:13px;color:var(--mint-deep);font-weight:600;}
+  .service-card p{font-size:14.5px;color:var(--muted);line-height:1.6;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px;}
+  .chip-row span{
+    font-size:12px;color:var(--muted);background:var(--paper);
+    border:1px solid var(--line);border-radius:999px;padding:5px 11px;
+  }
+
+  /* ---------- Why us ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  @media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.why-grid{grid-template-columns:1fr;}}
+  .why-card{
+    padding:30px 26px;border-radius:var(--radius);
+    border:1px solid var(--line);background:var(--paper-2);
+  }
+  .why-card .letter{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;
+    color:var(--mint-deep);margin-bottom:16px;display:block;
+  }
+  .why-card h4{font-size:17px;margin-bottom:10px;}
+  .why-card p{font-size:14.5px;color:var(--muted);line-height:1.6;}
+
+  /* ---------- Careers ---------- */
+  .careers{
+    background:var(--ink);color:var(--text-light);
+    border-radius:28px;margin:0 28px;
+    padding:70px 56px;
+  }
+  @media(max-width:720px){.careers{padding:48px 26px;margin:0 16px;border-radius:20px;}}
+  .careers-inner{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+  @media(max-width:860px){.careers-inner{grid-template-columns:1fr;}}
+  .careers h2{font-size:clamp(26px,3vw,36px);}
+  .careers p{color:var(--muted-light);margin-top:16px;line-height:1.65;font-size:16px;}
+  .careers-list{margin-top:26px;display:flex;flex-direction:column;gap:14px;}
+  .careers-list li{display:flex;gap:12px;font-size:15px;color:var(--text-light);list-style:none;align-items:flex-start;}
+  .careers-list li::before{content:"→";color:var(--mint);flex-shrink:0;}
+  .careers-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .careers-card{
+    background:rgba(234,243,238,0.05);
+    border:1px solid rgba(234,243,238,0.15);
+    border-radius:18px;padding:30px;
+  }
+  .careers-card h4{font-size:15px;color:var(--mint);margin-bottom:14px;}
+  .careers-step{display:flex;gap:14px;padding:14px 0;border-top:1px solid rgba(234,243,238,0.1);}
+  .careers-step:first-of-type{border-top:none;}
+  .careers-step .s-num{font-family:'JetBrains Mono',monospace;color:var(--muted-light);font-size:13px;flex-shrink:0;}
+  .careers-step p{font-size:14px;color:var(--muted-light);margin:0;}
+  .careers-step strong{color:var(--text-light);display:block;font-size:14.5px;margin-bottom:3px;}
+
+  /* ---------- Testimonials ---------- */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media(max-width:900px){.testi-grid{grid-template-columns:1fr;}}
+  .testi-card{
+    background:var(--paper-2);border:1px solid var(--line);
+    border-radius:var(--radius);padding:28px;
+  }
+  .stars{color:var(--gold);letter-spacing:2px;font-size:14px;margin-bottom:14px;}
+  .testi-card p.quote{font-size:15px;color:var(--text);line-height:1.6;font-style:italic;}
+  .testi-who{margin-top:18px;font-size:13.5px;color:var(--muted);font-weight:600;}
+  .placeholder-note{
+    margin-top:28px;font-size:13px;color:var(--muted);
+    border-left:2px solid var(--mint);padding-left:14px;
+  }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:linear-gradient(120deg,var(--mint-deep),var(--ink) 70%);
+    color:var(--text-light);border-radius:28px;margin:0 28px;
+    padding:64px 56px;text-align:center;
+  }
+  @media(max-width:720px){.cta-band{padding:44px 26px;margin:0 16px;border-radius:20px;}}
+  .cta-band h2{font-size:clamp(26px,3.4vw,38px);}
+  .cta-band p{margin-top:14px;color:var(--muted-light);font-size:16px;}
+  .cta-band .btn-primary{margin-top:28px;}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 0.85fr;gap:56px;}
+  @media(max-width:940px){.contact-grid{grid-template-columns:1fr;}}
+  .form-card{
+    background:var(--paper-2);border:1px solid var(--line);
+    border-radius:20px;padding:38px;
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:560px){.form-row{grid-template-columns:1fr;}}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--text);}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 14px;border-radius:10px;
+    border:1px solid var(--line);background:var(--paper);
+    font-family:'Inter',sans-serif;font-size:14.5px;color:var(--text);
+  }
+  .field textarea{resize:vertical;min-height:110px;}
+  .form-msg{
+    margin-top:16px;font-size:13.5px;color:var(--mint-deep);font-weight:600;
+    display:none;
+  }
+  .form-msg.show{display:block;}
+  .contact-cards{display:flex;flex-direction:column;gap:16px;}
+  .info-card{
+    background:var(--ink);color:var(--text-light);
+    border-radius:16px;padding:24px;display:flex;gap:16px;align-items:flex-start;
+  }
+  .info-card .ic{
+    width:38px;height:38px;border-radius:10px;background:rgba(47,212,138,0.15);
+    display:flex;align-items:center;justify-content:center;color:var(--mint);flex-shrink:0;
+  }
+  .info-card h4{font-size:14px;margin-bottom:6px;}
+  .info-card p,.info-card a{font-size:14px;color:var(--muted-light);line-height:1.6;}
+  .info-card a:hover{color:var(--mint);}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:var(--muted-light);padding:70px 0 30px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;}
+  @media(max-width:800px){.footer-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:520px){.footer-grid{grid-template-columns:1fr;}}
+  .footer-brand .brand{color:var(--text-light);}
+  .footer-brand p{margin-top:16px;font-size:14px;line-height:1.6;max-width:280px;}
+  .footer-col h5{font-size:13px;color:var(--text-light);margin-bottom:16px;letter-spacing:.03em;}
+  .footer-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;}
+  .footer-col a{font-size:14px;transition:color .2s;}
+  .footer-col a:hover{color:var(--mint);}
+  .social-row{display:flex;gap:10px;margin-top:18px;}
+  .social-row a{
+    width:34px;height:34px;border-radius:9px;border:1px solid rgba(234,243,238,0.15);
+    display:flex;align-items:center;justify-content:center;font-size:13px;
+  }
+  .social-row a:hover{border-color:var(--mint);color:var(--mint);}
+  .footer-bottom{
+    margin-top:60px;padding-top:24px;border-top:1px solid rgba(234,243,238,0.1);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;
+  }
+  .footer-bottom a{margin-left:18px;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#home" class="brand"><span class="mark">M</span>Minton</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#why">Why Minton</a>
+      <a href="#careers">Careers</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary">Get a quote</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Bangalore, Karnataka — serving clients everywhere</span>
+      <h1>Technology.<br><em>Intelligence.</em><br>Growth.</h1>
+      <p class="hero-sub">Minton Technologies is a full-service technology partner — we design and build software, put AI and automation to work in your business, ship web and mobile products, run your cloud and enterprise systems, turn your data into decisions, and train the people who'll do all of this next.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Start a project →</a>
+        <a href="#services" class="btn btn-ghost">See what we build</a>
+      </div>
+      <div class="service-pills">
+        <span>Software & IT</span>
+        <span>AI & Automation</span>
+        <span>Web & App Dev</span>
+        <span>Cloud & Enterprise</span>
+        <span>Data & Analytics</span>
+        <span>Training & Careers</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="false">
+      <svg viewBox="0 0 600 600" role="img" aria-label="Diagram showing Minton's six core service lines connected to a central hub">
+        <line class="trace" x1="300" y1="300" x2="300" y2="124"></line>
+        <line class="trace" x1="300" y1="300" x2="464" y2="212"></line>
+        <line class="trace" x1="300" y1="300" x2="464" y2="388"></line>
+        <line class="trace" x1="300" y1="300" x2="300" y2="476"></line>
+        <line class="trace" x1="300" y1="300" x2="136" y2="388"></line>
+        <line class="trace" x1="300" y1="300" x2="136" y2="212"></line>
+
+        <circle cx="300" cy="300" r="58" fill="#0F2A4D" stroke="#2E9BF0" stroke-width="2"></circle>
+        <text x="300" y="295" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="20" fill="#EAF1FA">M</text>
+        <text x="300" y="316" text-anchor="middle" class="node-label" fill="#9FB4D8">MINTON</text>
+
+        <g>
+          <circle class="pulse" cx="300" cy="90" r="30" fill="#0A1B33" stroke="#2E9BF0" stroke-width="1.5"></circle>
+          <text x="300" y="94" text-anchor="middle" class="node-label">SW</text>
+        </g>
+        <g>
+          <circle class="pulse" cx="464" cy="178" r="30" fill="#0A1B33" stroke="#2E9BF0" stroke-width="1.5"></circle>
+          <text x="464" y="182" text-anchor="middle" class="node-label">AI</text>
+        </g>
+        <g>
+          <circle class="pulse" cx="464" cy="422" r="30" fill="#0A1B33" stroke="#2E9BF0" stroke-width="1.5"></circle>
+          <text x="464" y="426" text-anchor="middle" class="node-label">WEB</text>
+        </g>
+        <g>
+          <circle class="pulse" cx="300" cy="510" r="30" fill="#0A1B33" stroke="#2E9BF0" stroke-width="1.5"></circle>
+          <text x="300" y="514" text-anchor="middle" class="node-label">CLD</text>
+        </g>
+        <g>
+          <circle class="pulse" cx="136" cy="422" r="30" fill="#0A1B33" stroke="#2E9BF0" stroke-width="1.5"></circle>
+          <text x="136" y="426" text-anchor="middle" class="node-label">DATA</text>
+        </g>
+        <g>
+          <circle class="pulse" cx="136" cy="178" r="30" fill="#0A1B33" stroke="#2E9BF0" stroke-width="1.5"></circle>
+          <text x="136" y="182" text-anchor="middle" class="node-label">TRN</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="eyebrow-dark mono">About Minton</span>
+        <h2 style="font-size:clamp(26px,3.2vw,36px);">One team, from first line of code to first day on the job.</h2>
+        <p style="margin-top:18px;color:var(--muted);font-size:16px;line-height:1.65;">Most technology companies stop at delivery. Minton also builds the talent pipeline behind it — our training and placement programs mean the people who train with us can end up building the same kind of systems we ship for clients.</p>
+        <div class="values-row">
+          <div class="value-chip"><span class="n">01</span>Craft</div>
+          <div class="value-chip"><span class="n">02</span>Clarity</div>
+          <div class="value-chip"><span class="n">03</span>Curiosity</div>
+          <div class="value-chip"><span class="n">04</span>Commitment</div>
+        </div>
+      </div>
+      <div class="pillars reveal">
+        <div class="pillar">
+          <h4>Our mission</h4>
+          <p>Give businesses of any size access to the technology, intelligence, and skills that used to be reserved for large enterprises — delivered as one accountable engagement, not a chain of vendors.</p>
+        </div>
+        <div class="pillar">
+          <h4>Our vision</h4>
+          <p>A future where every business runs on well-built systems, and every learner who trains with Minton has a real, direct path into a technology career.</p>
+        </div>
+        <div class="pillar">
+          <h4>How we're structured</h4>
+          <p>Six practices — software, AI, web & mobile, cloud, data, and training — working from one engineering culture, so a project can move between them without friction.</p>
+        </div>
+        <div class="pillar">
+          <h4>Who it's for</h4>
+          <p>Founders shipping a first product, operations teams automating manual work, IT leads migrating to the cloud, and career-changers ready to train for their next role.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-dark mono">What we do</span>
+      <h2>Six practices. One delivery team.</h2>
+      <p>Each service line below stands on its own — but most of our projects draw on two or three of them at once, run by the same team from kickoff to handover.</p>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E9BF0" stroke-width="2"><path d="M8 3 3 12l5 9M16 3l5 9-5 9"/></svg></div>
+        <h3>Software & IT Services</h3>
+        <p>Custom software, IT consulting, enterprise platforms, and system integration built around how your business actually operates.</p>
+        <div class="chip-row">
+          <span>Custom development</span><span>IT consulting</span><span>Enterprise software</span><span>System integration</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E9BF0" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></div>
+        <h3>AI & Automation</h3>
+        <p>Applied AI features, workflow automation, and assistants that take repetitive work off your team's plate.</p>
+        <div class="chip-row">
+          <span>AI solutions</span><span>Process automation</span><span>AI-powered apps</span><span>Chatbots & assistants</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E9BF0" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h3>Web & App Development</h3>
+        <p>Websites, web applications, native Android & iOS apps, and e-commerce platforms built for speed and conversion.</p>
+        <div class="chip-row">
+          <span>Websites</span><span>Web applications</span><span>Android & iOS</span><span>E-commerce</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">04</span>
+        <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E9BF0" stroke-width="2"><path d="M7 18a4 4 0 0 1-1-7.87A5.5 5.5 0 0 1 16.5 8a4.5 4.5 0 0 1 .5 9H7Z"/></svg></div>
+        <h3>Cloud & Enterprise Solutions</h3>
+        <p>Cloud migration, infrastructure, and enterprise systems, run with DevOps practices that make releases uneventful.</p>
+        <div class="chip-row">
+          <span>Cloud migration</span><span>Cloud infrastructure</span><span>Enterprise solutions</span><span>DevOps & deployment</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">05</span>
+        <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E9BF0" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div>
+        <h3>Data & Analytics</h3>
+        <p>Analytics, business intelligence, and dashboards that turn raw data into decisions your team can act on.</p>
+        <div class="chip-row">
+          <span>Data analytics</span><span>Business intelligence</span><span>Data visualization</span><span>Dashboards</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-num">06</span>
+        <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E9BF0" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <h3>Training & Career Services</h3>
+        <p>Industry-oriented technical training, internship programs, and placement preparation for people entering tech.</p>
+        <div class="chip-row">
+          <span>Technical training</span><span>Industry programs</span><span>Internships</span><span>Placement prep</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-dark mono">Why Minton</span>
+      <h2>Built to be the last vendor you need to call.</h2>
+      <p>Six teams could give you six different answers about your stack. We keep it to one team, so the answer stays consistent.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="letter">A</span>
+        <h4>End-to-end delivery</h4>
+        <p>Build, cloud, data, and AI work sit under one roof, so a project doesn't stall waiting on a handoff between vendors.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="letter">B</span>
+        <h4>Senior-led teams</h4>
+        <p>You work directly with the engineers and consultants doing the work, not a rotating account-management layer.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="letter">C</span>
+        <h4>Transparent engagements</h4>
+        <p>Clear scope, timelines, and pricing up front — and status you can see, not status you have to ask for.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="letter">D</span>
+        <h4>Practical AI</h4>
+        <p>We ship automation and AI features that solve one real workflow problem at a time, not proofs of concept that stall.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="letter">E</span>
+        <h4>A real talent pipeline</h4>
+        <p>Our training programs feed our own delivery teams, so the people learning today are building production systems soon after.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="letter">F</span>
+        <h4>Built to scale down, too</h4>
+        <p>The same practices that support enterprise migrations also fit a first product build — sized to what the project needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="careers">
+  <div class="wrap">
+    <div class="careers reveal">
+      <div class="careers-inner">
+        <div>
+          <span class="eyebrow-dark mono" style="color:#2E9BF0;">Careers at Minton</span>
+          <h2>Train here. Build a career here.</h2>
+          <p>Our technical training and internship programs are built around the same six practices our delivery teams run on — so what you learn maps directly to real project work.</p>
+          <ul class="careers-list">
+            <li>Industry-oriented programs across software, AI, cloud, and data</li>
+            <li>Structured internships with real project exposure</li>
+            <li>Placement preparation: resumes, interviews, and technical readiness</li>
+          </ul>
+          <div class="careers-actions">
+            <a href="#contact" class="btn btn-primary">Apply now</a>
+            <a href="#contact" class="btn btn-ghost">Explore internship programs</a>
+          </div>
+        </div>
+        <div class="careers-card">
+          <h4 class="mono">How the program runs</h4>
+          <div class="careers-step">
+            <span class="s-num">01</span>
+            <div><strong>Learn</strong><p>Structured, industry-oriented technical training in your chosen track.</p></div>
+          </div>
+          <div class="careers-step">
+            <span class="s-num">02</span>
+            <div><strong>Apply</strong><p>Internship placement with hands-on exposure to live project work.</p></div>
+          </div>
+          <div class="careers-step">
+            <span class="s-num">03</span>
+            <div><strong>Launch</strong><p>Placement preparation and support as you move into your first role.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-dark mono">Client voices</span>
+      <h2>What it's like to work with us.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Minton Technologies understood our requirements perfectly and delivered a reliable software solution. Very professional team and great support throughout the project."</p>
+        <div class="testi-who"></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"We had a great experience working with Minton Technologies. The team was responsive, creative, and delivered the project on time as promised."</p>
+        <div class="testi-who"></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Highly satisfied with Minton Technologies. They turned our idea into a well-designed and functional product, with excellent communication throughout."</p>
+        <div class="testi-who"></div>
+      </div>
+    </div>
+    <p class="placeholder-note">At Minton Technologies, we believe in turning ideas into meaningful digital solutions that create real value for businesses.</p>
+  </div>
+</section>
+
+<section id="cta-mid">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Have a project in mind?</h2>
+      <p>Tell us what you're building — we'll tell you which of our six practices it needs, and what it'll take to ship it.</p>
+      <a href="#contact" class="btn btn-primary">Start the conversation →</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-dark mono">Get in touch</span>
+      <h2>Let's talk about your project.</h2>
+      <p>Fill in the form and our team will get back to you — or reach out directly using the details alongside it.</p>
+    </div>
+    <div class="contact-grid">
+      <form class="form-card reveal" id="contactForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Full name *</label>
+            <input type="text" id="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email address *</label>
+            <input type="email" id="email" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="org">Company / organisation</label>
+            <input type="text" id="org">
+          </div>
+          <div class="field">
+            <label for="service">Service interest</label>
+            <select id="service">
+              <option>Software & IT Services</option>
+              <option>AI & Automation</option>
+              <option>Web & App Development</option>
+              <option>Cloud & Enterprise Solutions</option>
+              <option>Data & Analytics</option>
+              <option>Training & Career Services</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Message *</label>
+          <textarea id="message" required placeholder="Tell us a bit about what you're looking to build."></textarea>
+        </div>
+        <button type="submit" class="btn btn-dark" style="width:100%;justify-content:center;">Send message</button>
+        <p class="form-msg" id="formMsg">Thanks — your message has been noted. Our team will get back to you shortly.</p>
+      </form>
+
+      <div class="contact-cards reveal">
+        <div class="info-card">
+          <div class="ic">✉</div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:hello@mintontechnologies.com">hello@mintontech.in</a></p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="ic">☎</div>
+          <div>
+            <h4>Phone</h4>
+            <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="ic">◎</div>
+          <div>
+            <h4>Address</h4>
+            <p>Minton Technologies<br>Bangalore, Karnataka, India</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="ic">↗</div>
+          <div>
+            <h4>Website</h4>
+            <p><a href="#home">www.mintontech.in</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand"><span class="mark">M</span>Minton</a>
+        <p>A full-service technology company delivering software, AI, digital, cloud, data, and career solutions for businesses and individuals.</p>
+        <div class="social-row">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="X / Twitter">𝕏</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5 class="mono">Services</h5>
+        <ul>
+          <li><a href="#services">Software & IT</a></li>
+          <li><a href="#services">AI & Automation</a></li>
+          <li><a href="#services">Web & App Dev</a></li>
+          <li><a href="#services">Cloud & Enterprise</a></li>
+          <li><a href="#services">Data & Analytics</a></li>
+          <li><a href="#services">Training & Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 class="mono">Company</h5>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#why">Why Minton</a></li>
+          <li><a href="#careers">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 class="mono">Contact</h5>
+        <ul>
+          <li><a href="mailto:hello@mintontechnologies.com">hello@mintontech.in</a></li>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="#contact">Bangalore, Karnataka, India</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="year"></span>
+      <span>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = '© ' + new Date().getFullYear() + ' Minton Technologies. All rights reserved.';
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  const form = document.getElementById('contactForm');
+  const formMsg = document.getElementById('formMsg');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formMsg.classList.add('show');
+    form.reset();
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.15});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+  }
+</script>
+
+</body>
+</html>
